@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidvatten – skaldjursbistro och vinbar vid kajen i Göteborg</title>
+  <meta name="description" content="Skaldjur, fisk och säsongens grönsaker från Västkusten. À la carte från 145 kr, fyra rätters meny 745 kr. Boka bord på Tidvatten i Göteborg.">
+  <!-- Konceptprojekt: sidan ska inte synas i Google förrän en riktig restaurang använder den -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://avwdesign.github.io/tidvatten-restaurang/">
+  <meta name="theme-color" content="#11181d">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:url" content="https://avwdesign.github.io/tidvatten-restaurang/">
+  <meta property="og:title" content="Tidvatten – kök &amp; vinbar vid kajen i Göteborg">
+  <meta property="og:description" content="Skaldjur, fisk och säsongens grönsaker från Västkusten. Boka bord.">
+  <meta property="og:image" content="https://avwdesign.github.io/tidvatten-restaurang/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Roberts: ladda det som syns först (hero-foto och rubriktypsnitt) före resten -->
+  <link rel="preload" href="images/hero-1024.webp" as="image" type="image/webp" imagesrcset="images/hero-640.webp 640w, images/hero-1024.webp 1024w" imagesizes="(min-width: 960px) 50vw, 100vw" fetchpriority="high">
+  <link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1">
+  <script src="script.js?v=1" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Tidvatten – kök & vinbar",
+    "description": "Konceptprojekt: påhittad restaurang med exempeluppgifter.",
+    "url": "https://avwdesign.github.io/tidvatten-restaurang/",
+    "image": "https://avwdesign.github.io/tidvatten-restaurang/images/og.jpg",
+    "logo": "https://avwdesign.github.io/tidvatten-restaurang/images/logo.svg",
+    "telephone": "+46313900642",
+    "email": "bord@tidvatten.example",
+    "servesCuisine": ["Skaldjur", "Svensk", "Säsongsmat"],
+    "priceRange": "145–745 kr",
+    "acceptsReservations": "True",
+    "hasMenu": "https://avwdesign.github.io/tidvatten-restaurang/meny.html",
+    "address": { "@type": "PostalAddress", "streetAddress": "Exempelkajen 7", "postalCode": "414 51", "addressLocality": "Göteborg", "addressCountry": "SE" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "11:30", "closes": "14:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "17:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "17:00", "closes": "01:00" }
+    ]
+  }
+  </script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<p class="demo-bar">Konceptprojekt: påhittad restaurang med exempelmeny, exempelpriser och platshållare. <a href="https://avwdesign.github.io/sv/">Byggd av AvW Design</a></p>
+
+<!-- Meny: loggan i mitten, länkar till vänster, boka till höger. Genomskinlig överst,
+     göms när man scrollar nedåt och kommer fram när man scrollar uppåt. -->
+<header class="site" id="top">
+  <div class="bar">
+    <a class="brand" href="./" aria-label="Tidvatten, till startsidan">
+      <img src="images/logo.svg" width="40" height="40" alt="">
+      <span>Tidvatten<small>Kök &amp; vinbar · Göteborg</small></span>
+    </a>
+    <nav id="meny" aria-label="Huvudmeny">
+      <ul>
+        <li><a href="meny.html">Meny</a></li>
+        <li><a href="#priser">Priser</a></li>
+        <li><a href="#om">Om oss</a></li>
+        <li><a href="#galleri">Galleri</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <p class="nav-extra"><a href="tel:+46313900642">031-390 06 42</a><br>Tis–lör från 17.00</p>
+    </nav>
+    <div class="bar-end">
+      <a class="phone" href="tel:+46313900642">031-390 06 42</a>
+      <a class="btn btn-main btn-sm" href="#boka">Boka bord</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="meny"><span class="bars" aria-hidden="true"></span><span class="menu-txt">Meny</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO: vad, var, pris och nästa steg (Krug, Miller, Crestodina) -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-text">
+    <p class="kicker">Skaldjursbistro vid kajen · Göteborg</p>
+    <h1 id="hero-h">Middag vid kajen, med det som kom <em>in i morse.</em></h1>
+    <p class="lead">Skaldjur, fisk och säsongens grönsaker från Västkusten. Ät à la carte eller låt köket välja fyra rätter till hela bordet.</p>
+    <div class="actions">
+      <a class="btn btn-main btn-lg" href="#boka">Boka bord</a>
+      <a class="btn btn-line btn-lg" href="meny.html">Se menyn</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Middag</dt><dd>Tis–lör från 17.00</dd></div>
+      <div><dt>Fyra rätter</dt><dd>745 kr</dd></div>
+      <div><dt>Adress</dt><dd>Exempelkajen 7</dd></div>
+    </dl>
+  </div>
+  <figure class="hero-photo">
+    <img src="images/hero-1024.webp" srcset="images/hero-640.webp 640w, images/hero-1024.webp 1024w" sizes="(min-width: 960px) 50vw, 100vw" width="1024" height="680" alt="Dukade bord i en matsal i kvällsljus, med vinglas och tända ljus" fetchpriority="high">
+  </figure>
+</section>
+
+<!-- HUSETS FAVORITER: de populära rätterna först, hela menyn på en egen sida -->
+<section class="favs" id="favoriter" aria-labelledby="fav-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="fav-h" class="sec-title">Husets favoriter</h2>
+      <p>Fyra rätter som alltid finns på menyn, oavsett säsong.</p>
+    </div>
+    <div class="fav-grid">
+      <figure class="fav-main">
+        <div class="img-frame"><img src="images/ratt-torsk-960.webp" srcset="images/ratt-torsk-480.webp 480w, images/ratt-torsk-960.webp 960w" sizes="(min-width: 900px) 50vw, 100vw" width="960" height="720" alt="Halstrad vit fisk på ärtpuré med smörsås" loading="lazy"></div>
+        <figcaption>
+          <div class="dish-row"><h3>Halstrad torsk</h3><span class="dots" aria-hidden="true"></span><span class="price">325 kr</span></div>
+          <p>Ärtpuré, smörsås och friterad kapris. Fisken kommer från auktionen samma morgon.</p>
+        </figcaption>
+      </figure>
+      <ul class="fav-list">
+        <li>
+          <img src="images/ratt-ostron-480.webp" width="480" height="480" alt="Ostron på en vit tallrik med en skål sås" loading="lazy">
+          <div>
+            <div class="dish-row"><h3>Ostron från Västkusten</h3><span class="dots" aria-hidden="true"></span><span class="price">45 kr/st</span></div>
+            <p>Pepparrot, citron och schalottenlöksvinäger.</p>
+          </div>
+        </li>
+        <li>
+          <img src="images/ratt-carpaccio-480.webp" width="480" height="302" alt="Tunt skivad oxcarpaccio med ruccola och parmesan" loading="lazy">
+          <div>
+            <div class="dish-row"><h3>Oxcarpaccio</h3><span class="dots" aria-hidden="true"></span><span class="price">165 kr</span></div>
+            <p>Ruccola, lagrad ost, kapris och tryffelmajonnäs.</p>
+          </div>
+        </li>
+        <li>
+          <img src="images/ratt-choklad-480.webp" width="480" height="320" alt="Skiva chokladtårta på en avlång tallrik med röd sås" loading="lazy">
+          <div>
+            <div class="dish-row"><h3>Mörk chokladtårta</h3><span class="dots" aria-hidden="true"></span><span class="price">135 kr</span></div>
+            <p>Havtorn, crème fraiche och rostad kakao.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <p class="more"><a class="btn btn-dark" href="meny.html">Se hela menyn</a></p>
+  </div>
+</section>
+
+<!-- PRISER: så kan du äta hos oss, som ett menykort (Crestodina: svara på "vad kostar det?") -->
+<section class="prices" id="priser" aria-labelledby="pris-h">
+  <div class="wrap">
+    <div class="card">
+      <h2 id="pris-h" class="sec-title">Så kan du äta hos oss</h2>
+      <p class="card-sub">Exempelpriser. Alla priser inklusive moms.</p>
+      <ul class="price-list">
+        <li>
+          <div class="dish-row"><h3>À la carte</h3><span class="dots" aria-hidden="true"></span><span class="price">från 145 kr</span></div>
+          <p>Välj fritt från menyn. Två till tre rätter per person brukar räcka.</p>
+        </li>
+        <li>
+          <div class="dish-row"><h3>Kvällens meny, fyra rätter</h3><span class="dots" aria-hidden="true"></span><span class="price">745 kr</span></div>
+          <p>Köket väljer efter dagens fångst. Serveras till hela bordet.</p>
+        </li>
+        <li>
+          <div class="dish-row"><h3>Vinpaket till menyn</h3><span class="dots" aria-hidden="true"></span><span class="price">595 kr</span></div>
+          <p>Fyra glas, valda till varje rätt. Alkoholfritt paket 345 kr.</p>
+        </li>
+        <li>
+          <div class="dish-row"><h3>Lunch, tisdag–fredag</h3><span class="dots" aria-hidden="true"></span><span class="price">155 kr</span></div>
+          <p>Dagens fisk eller dagens gröna, med sallad, bröd och kaffe. 11.30–14.00.</p>
+        </li>
+        <li>
+          <div class="dish-row"><h3>Privat middag i Bryggrummet</h3><span class="dots" aria-hidden="true"></span><span class="price">från 895 kr/pers</span></div>
+          <p>Eget rum för 10–24 personer, med meny och dryck som ni väljer tillsammans med oss.</p>
+        </li>
+      </ul>
+      <a class="btn btn-dark" href="#boka">Boka bord</a>
+    </div>
+  </div>
+</section>
+
+<!-- OM OSS -->
+<section class="about" id="om" aria-labelledby="om-h">
+  <div class="wrap about-grid">
+    <figure class="about-photo">
+      <div class="img-frame"><img src="images/koket-960.webp" srcset="images/koket-480.webp 480w, images/koket-960.webp 960w" sizes="(min-width: 900px) 45vw, 100vw" width="960" height="638" alt="En kock lägger upp rätter på tallrikar i ett restaurangkök" loading="lazy"></div>
+    </figure>
+    <div class="about-text">
+      <h2 id="om-h" class="sec-title">Om oss</h2>
+      <p class="lead">Tidvatten är en bistro vid kajen för dig som vill äta riktigt bra fisk och skaldjur, utan vita dukar och stela regler.</p>
+      <p>Menyn skrivs om efter vad båtarna har fått och vad som växer just nu. Det mesta lagas i öppna köket, så du ser hela vägen från råvara till tallrik.</p>
+      <ul class="facts-list">
+        <li><strong>Fisken</strong> köper vi på auktionen varje vardagsmorgon.</li>
+        <li><strong>Grönsakerna</strong> kommer från gårdar i Bohuslän och Halland.</li>
+        <li><strong>Vinlistan</strong> har både klassiker och naturvin, med många sorter per glas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERI -->
+<section class="gallery" id="galleri" aria-labelledby="gal-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="gal-h" class="sec-title">Galleri</h2>
+      <p>Fotona är illustrativa bilder med fri licens och visar inte Tidvattens egna lokaler eller rätter. Fotograf och licens står längst ner på sidan.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="g-a">
+        <div class="img-frame"><img src="images/galleri-sallskap-960.webp" srcset="images/galleri-sallskap-480.webp 480w, images/galleri-sallskap-960.webp 960w" sizes="(min-width: 800px) 60vw, 100vw" width="960" height="720" alt="Långbord dukat för ett sällskap, med röda servetter och tända ljus" loading="lazy"></div>
+        <figcaption>Bryggrummet, för sällskap upp till 24 personer</figcaption>
+      </figure>
+      <figure class="g-b">
+        <div class="img-frame"><img src="images/galleri-passet-960.webp" srcset="images/galleri-passet-480.webp 480w, images/galleri-passet-960.webp 960w" sizes="(min-width: 800px) 40vw, 100vw" width="960" height="638" alt="Kock vid passet i ett restaurangkök med staplade tallrikar" loading="lazy"></div>
+        <figcaption>Öppna köket</figcaption>
+      </figure>
+      <figure class="g-c">
+        <div class="img-frame"><img src="images/galleri-smaratt-960.webp" srcset="images/galleri-smaratt-480.webp 480w, images/galleri-smaratt-960.webp 960w" sizes="(min-width: 800px) 40vw, 100vw" width="960" height="640" alt="Smårätt på en vit tallrik i levande ljus" loading="lazy"></div>
+        <figcaption>Smårätter till vinet</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT, ÖPPETTIDER OCH BOKNING -->
+<section class="contact" id="kontakt" aria-labelledby="kontakt-h">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <h2 id="kontakt-h" class="sec-title">Öppettider och kontakt</h2>
+      <table class="hours">
+        <caption class="sr">Öppettider</caption>
+        <tbody>
+          <tr><th scope="row">Måndag</th><td>Stängt</td></tr>
+          <tr><th scope="row">Tisdag–torsdag</th><td><span>11.30–14.00 och</span> <span>17.00–23.00</span></td></tr>
+          <tr><th scope="row">Fredag</th><td><span>11.30–14.00 och</span> <span>17.00–01.00</span></td></tr>
+          <tr><th scope="row">Lördag</th><td><span>17.00–01.00</span></td></tr>
+          <tr><th scope="row">Söndag</th><td>Stängt</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Köket stänger en timme före baren. Lunch serveras tisdag–fredag.</p>
+      <ul class="contact-list">
+        <li><span>Telefon</span><a href="tel:+46313900642">031-390 06 42</a></li>
+        <li><span>E-post</span><a href="mailto:bord@tidvatten.example">bord@tidvatten.example</a></li>
+        <li><span>Adress</span>Exempelkajen 7, 414 51 Göteborg</li>
+      </ul>
+      <p class="small placeholder">Platshållare: telefon, e-post och adress byts mot restaurangens riktiga uppgifter.</p>
+    </div>
+
+    <!-- BOKNING: ingen påhittad bokning. Ring eller mejla fungerar, onlinebokning kräver koppling. -->
+    <div class="book" id="boka" aria-labelledby="boka-h">
+      <h2 id="boka-h">Boka bord</h2>
+      <p class="book-intro">Ring oss eller skicka en förfrågan med mejl. Vi bekräftar bokningen inom några timmar under öppettid.</p>
+      <div class="book-actions">
+        <a class="btn btn-main btn-lg btn-full" href="tel:+46313900642">Ring 031-390 06 42</a>
+        <a class="btn btn-line btn-lg btn-full" href="mailto:bord@tidvatten.example?subject=Bordsbokning&amp;body=Hej!%0D%0A%0D%0ADatum%3A%20%0D%0ATid%3A%20%0D%0AAntal%20personer%3A%20%0D%0ANamn%3A%20%0D%0ATelefon%3A%20%0D%0AAllergier%20eller%20%C3%B6nskem%C3%A5l%3A%20">Mejla en bokningsförfrågan</a>
+      </div>
+      <p class="small">Mejlknappen öppnar ditt e-postprogram med en färdig mall: datum, tid, antal personer och eventuella allergier.</p>
+      <div class="integration" role="note">
+        <strong>Onlinebokning kräver koppling.</strong>
+        Här bäddas restaurangens bokningssystem in, till exempel BokaBord, Waiteraid eller TheFork. Tills dess finns ingen bokningskalender på sidan.
+      </div>
+      <p class="small">Sällskap på fler än 8 personer: mejla oss, så föreslår vi meny och bord.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="./"><img src="images/logo.svg" width="36" height="36" alt=""><span>Tidvatten<small>Kök &amp; vinbar · Göteborg</small></span></a>
+      <p>Skaldjur, fisk och säsong vid kajen.</p>
+    </div>
+    <nav aria-label="Sidfot">
+      <a href="meny.html">Meny</a>
+      <a href="#priser">Priser</a>
+      <a href="#om">Om oss</a>
+      <a href="#galleri">Galleri</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div>
+      <p><a href="tel:+46313900642">031-390 06 42</a></p>
+      <p>Tis–lör från 17.00</p>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© <span id="year">2026</span> Tidvatten – kök &amp; vinbar. Konceptprojekt: påhittad restaurang, alla uppgifter är exempel. <a href="https://avwdesign.github.io/sv/">Byggd av AvW Design</a>.</p>
+    <div class="sources">
+      <p>Bildkällor. Illustrativa foton från Flickr, hittade via Openverse. De visar inte Tidvattens egna lokaler eller rätter:</p>
+      <ul>
+        <li>Matsal i kvällsljus: <a href="https://www.flickr.com/photos/49665685@N06/6949039446">miketnorton</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Halstrad fisk: <a href="https://www.flickr.com/photos/10559879@N00/2461264802">avlxyz</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+        <li>Ostron: <a href="https://www.flickr.com/photos/49889671@N03/6856853394">Didriks</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Carpaccio: <a href="https://www.flickr.com/photos/34128007@N04/52485583693">Thank You (23 Millions+) views</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Chokladtårta och smårätt: <a href="https://www.flickr.com/photos/54359128@N00/3462053584">Geoff Peters 604</a> (<a href="https://www.flickr.com/photos/54359128@N00/3462049236">andra fotot</a>), <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Köket och passet: <a href="https://www.flickr.com/photos/35034346243@N01/3115525982">stu_spivack</a> (<a href="https://www.flickr.com/photos/35034346243@N01/3115530682">andra fotot</a>), <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+        <li>Långbord: <a href="https://www.flickr.com/photos/40587541@N04/4212283067">thskyt</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+      </ul>
+      <p>Alla foton är förminskade och sparade i WebP-format.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobil: en "Boka bord"-knapp som syns när man lämnat toppen -->
+<a class="float-book btn btn-main" href="#boka">Boka bord</a>
+</body>
+</html>

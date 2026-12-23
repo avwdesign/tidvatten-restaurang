@@ -22,8 +22,8 @@
   <!-- Roberts: ladda det som syns först (hero-foto och rubriktypsnitt) före resten -->
   <link rel="preload" href="images/hero-1024.webp" as="image" type="image/webp" imagesrcset="images/hero-640.webp 640w, images/hero-1024.webp 1024w" imagesizes="(min-width: 960px) 50vw, 100vw" fetchpriority="high">
   <link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=3" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -248,20 +248,93 @@
       <p class="small placeholder">Platshållare: telefon, e-post, adress och vägbeskrivning byts mot restaurangens riktiga uppgifter.</p>
     </div>
 
-    <!-- BOKNING: ingen påhittad bokning. Ring eller mejla fungerar, onlinebokning kräver koppling. -->
+    <!-- BOKNING: formuläret visar hur bokningen fungerar. DEMO: inget skickas.
+         På en riktig sida kopplas det till restaurangens bokningssystem. -->
     <div class="book" id="boka" aria-labelledby="boka-h">
       <h2 id="boka-h">Boka bord</h2>
-      <p class="book-intro">Ring oss eller skicka en förfrågan med mejl. Vi bekräftar bokningen inom några timmar under öppettid.</p>
-      <div class="book-actions">
-        <a class="btn btn-main btn-lg btn-full" href="tel:+46313900642">Ring 031-390 06 42</a>
-        <a class="btn btn-line btn-lg btn-full" href="mailto:bord@tidvatten.example?subject=Bordsbokning&amp;body=Hej!%0D%0A%0D%0ADatum%3A%20%0D%0ATid%3A%20%0D%0AAntal%20personer%3A%20%0D%0ANamn%3A%20%0D%0ATelefon%3A%20%0D%0AAllergier%20eller%20%C3%B6nskem%C3%A5l%3A%20">Mejla en bokningsförfrågan</a>
+      <p class="book-intro">Välj antal, dag och tid. Du får en bekräftelse direkt.</p>
+      <p class="demo-flag">Demo: formuläret går att fylla i, men ingen bokning skickas.</p>
+
+      <form class="book-form" data-book novalidate>
+        <fieldset class="field">
+          <legend>Antal personer</legend>
+          <div class="chips">
+            <label><input type="radio" name="antal" value="1"><span>1</span></label>
+            <label><input type="radio" name="antal" value="2" checked><span>2</span></label>
+            <label><input type="radio" name="antal" value="3"><span>3</span></label>
+            <label><input type="radio" name="antal" value="4"><span>4</span></label>
+            <label><input type="radio" name="antal" value="5"><span>5</span></label>
+            <label><input type="radio" name="antal" value="6"><span>6</span></label>
+            <label><input type="radio" name="antal" value="7"><span>7</span></label>
+            <label><input type="radio" name="antal" value="8"><span>8</span></label>
+          </div>
+          <p class="hint">Fler än 8? Mejla <a href="mailto:bord@tidvatten.example?subject=S%C3%A4llskap">bord@tidvatten.example</a>, så föreslår vi meny och bord.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="b-datum">Datum</label>
+          <input id="b-datum" name="datum" type="date" required aria-describedby="b-datum-msg">
+          <p class="hint" id="b-datum-msg">Öppet tisdag–lördag.</p>
+        </div>
+
+        <fieldset class="field" data-times-wrap>
+          <legend>Tid</legend>
+          <div class="chips chips-time" data-times>
+            <p class="hint">Välj ett datum först, så visas lediga tider.</p>
+          </div>
+        </fieldset>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="b-namn">Namn</label>
+            <input id="b-namn" name="namn" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="b-tel">Mobilnummer</label>
+            <input id="b-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="b-epost">E-post <span class="opt">(för bekräftelsen)</span></label>
+          <input id="b-epost" name="epost" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="b-mer">Allergier eller önskemål <span class="opt">(valfritt)</span></label>
+          <textarea id="b-mer" name="mer" rows="3" placeholder="T.ex. glutenfritt, barnstol, födelsedag"></textarea>
+        </div>
+
+        <!-- Honeypot mot spam: dold för människor -->
+        <div class="hp" aria-hidden="true"><label>Lämna tomt <input name="webbplats" tabindex="-1" autocomplete="off"></label></div>
+
+        <p class="form-error" data-book-error role="alert" hidden></p>
+        <button class="btn btn-main btn-lg btn-full" type="submit">Boka bordet</button>
+        <noscript><p class="hint">Formuläret behöver JavaScript. Ring eller mejla i stället.</p></noscript>
+      </form>
+
+      <!-- Bekräftelse som visas efter "Boka bordet" -->
+      <div class="book-done" data-book-done tabindex="-1" hidden>
+        <p class="demo-flag">Demo: så här ser bekräftelsen ut. Ingen bokning har skickats och inget bord är reserverat.</p>
+        <h3>Tack <span data-done-name></span>, bordet är bokat.</h3>
+        <dl class="done-list">
+          <div><dt>Dag</dt><dd data-done-date></dd></div>
+          <div><dt>Tid</dt><dd data-done-time></dd></div>
+          <div><dt>Antal</dt><dd data-done-guests></dd></div>
+        </dl>
+        <p>En bekräftelse skickas till <strong data-done-mail></strong>. Vi håller bordet i 15 minuter. Avboka senast dagen innan.</p>
+        <button class="btn btn-line btn-full" type="button" data-book-again>Gör en ny bokning</button>
       </div>
-      <p class="small">Mejlknappen öppnar ditt e-postprogram med en färdig mall: datum, tid, antal personer och eventuella allergier.</p>
+
+      <div class="book-alt">
+        <p>Hellre prata med oss?</p>
+        <a href="tel:+46313900642">Ring 031-390 06 42</a>
+        <a href="mailto:bord@tidvatten.example?subject=Bordsbokning">Mejla oss</a>
+      </div>
       <div class="integration" role="note">
-        <strong>Onlinebokning kräver koppling.</strong>
-        Här bäddas restaurangens bokningssystem in, till exempel BokaBord, Waiteraid eller TheFork. Tills dess finns ingen bokningskalender på sidan.
+        <strong>Kräver koppling på en riktig sida.</strong>
+        Formuläret kopplas till restaurangens bokningssystem, till exempel BokaBord, Waiteraid eller TheFork. Då visas bara lediga tider och bekräftelsen skickas på riktigt.
       </div>
-      <p class="small">Sällskap på fler än 8 personer: mejla oss, så föreslår vi meny och bord.</p>
     </div>
   </div>
 </section>

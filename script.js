@@ -112,7 +112,120 @@
     links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
-  /* 6. Årtal i sidfoten. */
+  /* 6. Bokningsformulär (DEMO). Tiderna följer öppettiderna. Inget skickas:
+        på en riktig sida byts submit-delen mot restaurangens bokningssystem. */
+  const form = document.querySelector("[data-book]");
+  if (form) {
+    const done = document.querySelector("[data-book-done]");
+    const err = form.querySelector("[data-book-error]");
+    const date = form.querySelector("#b-datum");
+    const dateMsg = document.getElementById("b-datum-msg");
+    const times = form.querySelector("[data-times]");
+    const dateHint = dateMsg.textContent;
+    const lunch = ["11.30", "12.00", "12.30", "13.00"];
+    const dinner = ["17.00", "17.30", "18.00", "18.30", "19.00", "19.30", "20.00", "20.30", "21.00"];
+    const late = ["21.30", "22.00"];
+    /* 0 = söndag … 6 = lördag. Stängt måndag och söndag. */
+    const slots = { 2: [lunch, dinner], 3: [lunch, dinner], 4: [lunch, dinner], 5: [lunch, dinner.concat(late)], 6: [[], dinner.concat(late)] };
+    const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const today = new Date();
+    const max = new Date(); max.setDate(max.getDate() + 60);
+    date.min = iso(today);
+    date.max = iso(max);
+    const parse = (v) => { const p = v.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+    const nowMin = () => today.getHours() * 60 + today.getMinutes();
+    const toMin = (t) => { const p = t.split("."); return +p[0] * 60 + +p[1]; };
+
+    const renderTimes = () => {
+      times.textContent = "";
+      date.removeAttribute("aria-invalid");
+      dateMsg.textContent = dateHint;
+      if (!date.value) {
+        times.innerHTML = '<p class="hint">Välj ett datum först, så visas lediga tider.</p>';
+        return;
+      }
+      const d = parse(date.value);
+      const day = slots[d.getDay()];
+      if (!day) {
+        date.setAttribute("aria-invalid", "true");
+        dateMsg.textContent = "Vi har stängt måndag och söndag. Välj en annan dag.";
+        times.innerHTML = '<p class="hint">Inga tider den dagen.</p>';
+        return;
+      }
+      const isToday = date.value === iso(new Date());
+      let count = 0;
+      [["Lunch", day[0]], ["Middag", day[1]]].forEach(([name, list]) => {
+        const free = list.filter((t) => !isToday || toMin(t) > nowMin() + 30);
+        if (!free.length) return;
+        const g = document.createElement("p");
+        g.className = "group";
+        g.textContent = name;
+        times.appendChild(g);
+        free.forEach((t) => {
+          const l = document.createElement("label");
+          l.innerHTML = '<input type="radio" name="tid" value="' + t + '"><span>' + t + "</span>";
+          times.appendChild(l);
+          count++;
+        });
+      });
+      if (!count) times.innerHTML = '<p class="hint">Inga fler tider i dag. Välj en annan dag.</p>';
+    };
+    /* Börja på närmaste dag med lediga tider, så tiderna syns direkt. */
+    const setDefault = () => {
+      const x = new Date();
+      for (let i = 0; i < 8; i++) {
+        date.value = iso(x);
+        renderTimes();
+        if (times.querySelector("input")) return;
+        x.setDate(x.getDate() + 1);
+      }
+    };
+    setDefault();
+    date.addEventListener("change", renderTimes);
+    date.addEventListener("input", renderTimes);
+
+    const fail = (msg, el) => {
+      err.textContent = msg;
+      err.hidden = false;
+      if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      form.querySelectorAll("[aria-invalid]").forEach((el) => { if (el !== date) el.removeAttribute("aria-invalid"); });
+      if (form.webbplats.value) return; /* honeypot ifylld = robot */
+      const f = form.elements;
+      if (!date.value) return fail("Välj ett datum.", date);
+      if (!slots[parse(date.value).getDay()]) return fail("Vi har stängt den dagen. Välj tisdag–lördag.", date);
+      const tid = form.querySelector('input[name="tid"]:checked');
+      if (!tid) { const first = times.querySelector("input"); return fail("Välj en tid.", first); }
+      if (!f.namn.value.trim()) return fail("Skriv ditt namn.", f.namn);
+      if (f.tel.value.replace(/\D/g, "").length < 7) return fail("Skriv ett mobilnummer så vi kan nå dig.", f.tel);
+      if (!f.epost.checkValidity() || !f.epost.value) return fail("Skriv en giltig e-postadress.", f.epost);
+
+      const guests = form.querySelector('input[name="antal"]:checked').value;
+      const dayText = new Intl.DateTimeFormat("sv-SE", { weekday: "long", day: "numeric", month: "long" }).format(parse(date.value));
+      done.querySelector("[data-done-name]").textContent = f.namn.value.trim().split(" ")[0];
+      done.querySelector("[data-done-date]").textContent = dayText.charAt(0).toUpperCase() + dayText.slice(1);
+      done.querySelector("[data-done-time]").textContent = "kl. " + tid.value;
+      done.querySelector("[data-done-guests]").textContent = guests + (guests === "1" ? " person" : " personer");
+      done.querySelector("[data-done-mail]").textContent = f.epost.value;
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
+
+    done.querySelector("[data-book-again]").addEventListener("click", () => {
+      form.reset();
+      setDefault();
+      done.hidden = true;
+      form.hidden = false;
+      form.querySelector("input").focus();
+    });
+  }
+
+  /* 7. Årtal i sidfoten. */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();

@@ -93,6 +93,8 @@ header.site.is-hidden { transform: translateY(-100%); }
 .bar-end .phone, .bar-end .btn-sm { display: none; }
 .phone { color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap; }
 .phone:hover { color: var(--brass); }
+.call { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .35rem; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 5px; }
+.call:hover { color: var(--brass); }
 
 .menu-btn {
   display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .4rem .2rem .4rem .6rem;
@@ -118,6 +120,7 @@ header.site.nav-open #meny { display: flex; }
 .nav-extra { margin: 2rem 0 0; color: var(--muted-dark); line-height: 1.7; }
 #meny .nav-extra a { display: inline; padding: 0; font-family: var(--sans); font-size: 1.25rem; color: var(--brass); }
 
+@media (max-width: 419px) { .bar .brand small { display: none; } }
 @media (min-width: 480px) { .bar-end .btn-sm { display: inline-flex; } }
 
 @media (min-width: 1000px) {
@@ -137,11 +140,11 @@ header.site.nav-open #meny { display: flex; }
   .bar-end { grid-column: 3; grid-row: 1; justify-self: end; }
   .menu-btn { display: none; }
 }
-@media (min-width: 1140px) { .bar-end .phone { display: inline; } }
+@media (min-width: 1140px) { .bar-end .phone { display: inline; } .bar-end .call { display: none; } }
 
 /* ---------- Hero ---------- */
 .hero { margin-top: calc(-1 * var(--hh)); background: var(--night); color: var(--cream); display: grid; }
-.hero-photo { position: relative; order: -1; height: clamp(280px, 62vw, 520px); }
+.hero-photo { position: relative; order: -1; height: clamp(210px, 54vw, 480px); }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 .hero-photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -268,6 +271,12 @@ figure:hover .img-frame img { transform: scale(1.03); }
 .contact-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; padding: .6rem 0; overflow-wrap: anywhere; }
 .contact-list span { color: var(--muted); }
 .contact-list a { color: var(--brass-dark); font-weight: 600; text-underline-offset: 3px; }
+
+/* Öppet nu: räknas ut från öppettiderna i script.js */
+.open-now { margin: 1.5rem 0 0; font-weight: 600; }
+.open-now::before { content: ""; display: inline-block; width: 14px; height: 1px; background: currentColor; vertical-align: middle; margin-right: .6rem; }
+.hero .open-now { color: var(--brass-hi); }
+.contact .open-now { color: var(--brass-dark); margin: 1.25rem 0 0; }
 .placeholder { border-left: 2px solid var(--brass); padding-left: .8rem; }
 
 .book { background: var(--night); color: var(--cream); padding: clamp(1.75rem, 5vw, 3rem); border-radius: 2px; scroll-margin-top: calc(var(--hh) + 1rem); }
@@ -336,7 +345,19 @@ figure:hover .img-frame img { transform: scale(1.03); }
 }
 
 .menu-body { padding: clamp(2.5rem, 6vw, 4rem) 0 var(--sec); }
-.cat-nav { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1.25rem 0; margin-bottom: clamp(2.5rem, 6vw, 4rem); border-block: 1px solid var(--line); }
+/* Kategoriraden följer med när man scrollar. I mobilen sveper man i själva raden, sidan scrollar aldrig i sidled. */
+.cat-nav {
+  position: sticky; top: 0; z-index: 30; display: flex; gap: .5rem; padding: .75rem var(--gut);
+  margin: 0 calc(-1 * var(--gut)) clamp(2.5rem, 6vw, 4rem); background: var(--cream);
+  border-block: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  transition: top .35s var(--ease);
+}
+.cat-nav::-webkit-scrollbar { display: none; }
+html.bar-on .cat-nav { top: var(--hh); }
+.cat-nav a { flex: none; }
+.cat-nav a[aria-current="true"] { background: var(--night); color: var(--cream); border-color: var(--night); }
+@media (min-width: 1000px) { .cat-nav { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } }
+.cat-note { color: var(--muted); margin: -.5rem 0 .5rem; }
 .cat-nav a {
   display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 2px;
   text-decoration: none; font-weight: 600; font-size: .9375rem; transition: background-color .2s, border-color .2s;
@@ -344,7 +365,7 @@ figure:hover .img-frame img { transform: scale(1.03); }
 .cat-nav a:hover { background: var(--white); border-color: var(--brass-dark); }
 
 .menu-cols { display: grid; gap: clamp(3rem, 7vw, 4.5rem); }
-.menu-cat { scroll-margin-top: 1.5rem; }
+.menu-cat { scroll-margin-top: 5rem; }
 .menu-cat h2 { font-size: clamp(1.875rem, 4.5vw, 2.5rem); margin-bottom: 1.5rem; }
 .dishes { list-style: none; }
 .dish { padding: 1rem 0; border-bottom: 1px solid var(--paper); }

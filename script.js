@@ -20,6 +20,8 @@
         else if (y < last - 4 || y < bar.offsetHeight) bar.classList.remove("is-hidden");
       }
       if (Math.abs(y - last) > 4) last = y;
+      // Säger till kategoriraden på menysidan om menyraden syns, så att de inte hamnar på varandra.
+      root.classList.toggle("bar-on", y > 24 && !bar.classList.contains("is-hidden"));
     };
     pad();
     update();
@@ -63,7 +65,54 @@
     if (book) new IntersectionObserver(([e]) => { atBook = e.isIntersecting; show(); }, { threshold: .15 }).observe(book);
   }
 
-  /* 4. Årtal i sidfoten. */
+  /* 4. "Öppet nu": räknas ut från öppettiderna i svensk tid. Minuter från midnatt;
+        över 1440 betyder efter midnatt (fre och lör till 01.00). 0 = söndag. */
+  const openEls = document.querySelectorAll("[data-open]");
+  if (openEls.length) {
+    const lunchKvall = [[690, 840], [1020, 1380]];
+    const hours = { 2: lunchKvall, 3: lunchKvall, 4: lunchKvall, 5: [[690, 840], [1020, 1500]], 6: [[1020, 1500]] };
+    const days = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
+    const fmt = (m) => String(Math.floor(m / 60) % 24).padStart(2, "0") + "." + String(m % 60).padStart(2, "0");
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Stockholm", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value;
+    const d = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+    const m = Number(get("hour")) * 60 + Number(get("minute"));
+    let text = "";
+    const today = hours[d] || [];
+    const prev = hours[(d + 6) % 7] || [];
+    const nowOpen = today.find(([s, e]) => m >= s && m < e);
+    const late = prev.find(([, e]) => e > 1440 && m < e - 1440);
+    if (nowOpen) text = "Öppet just nu, till " + fmt(nowOpen[1]);
+    else if (late) text = "Öppet just nu, till " + fmt(late[1]);
+    else {
+      const later = today.find(([s]) => s > m);
+      if (later) text = "Stängt just nu. Öppnar i dag kl. " + fmt(later[0]);
+      else for (let i = 1; i <= 7; i++) {
+        const n = hours[(d + i) % 7];
+        if (n) { text = "Stängt just nu. Öppnar " + (i === 1 ? "i morgon" : days[(d + i) % 7]) + " kl. " + fmt(n[0][0]); break; }
+      }
+    }
+    if (d >= 0 && text) openEls.forEach((el) => { el.textContent = text; el.hidden = false; });
+  }
+
+  /* 5. Menysidan: markera den del av menyn man läser i kategoriraden. */
+  const catNav = document.querySelector(".cat-nav");
+  if (catNav && "IntersectionObserver" in window) {
+    const links = new Map([...catNav.querySelectorAll('a[href^="#"]')].map((a) => [a.getAttribute("href").slice(1), a]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const a = links.get(e.target.id);
+        if (!a) return;
+        links.forEach((l) => l.removeAttribute("aria-current"));
+        a.setAttribute("aria-current", "true");
+        if (catNav.scrollWidth > catNav.clientWidth) catNav.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  }
+
+  /* 6. Årtal i sidfoten. */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();

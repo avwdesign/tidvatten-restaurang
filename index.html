@@ -22,8 +22,8 @@
   <!-- Roberts: ladda det som syns först (hero-foto och rubriktypsnitt) före resten -->
   <link rel="preload" href="images/hero-1024.webp" as="image" type="image/webp" imagesrcset="images/hero-640.webp 640w, images/hero-1024.webp 1024w" imagesizes="(min-width: 960px) 50vw, 100vw" fetchpriority="high">
   <link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1">
-  <script src="script.js?v=1" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -71,6 +71,7 @@
       <p class="nav-extra"><a href="tel:+46313900642">031-390 06 42</a><br>Tis–lör från 17.00</p>
     </nav>
     <div class="bar-end">
+      <a class="call" href="tel:+46313900642" aria-label="Ring 031-390 06 42">Ring</a>
       <a class="phone" href="tel:+46313900642">031-390 06 42</a>
       <a class="btn btn-main btn-sm" href="#boka">Boka bord</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="meny"><span class="bars" aria-hidden="true"></span><span class="menu-txt">Meny</span></button>
@@ -95,6 +96,7 @@
       <div><dt>Fyra rätter</dt><dd>745 kr</dd></div>
       <div><dt>Adress</dt><dd>Exempelkajen 7</dd></div>
     </dl>
+    <p class="open-now" data-open hidden></p>
   </div>
   <figure class="hero-photo">
     <img src="images/hero-1024.webp" srcset="images/hero-640.webp 640w, images/hero-1024.webp 1024w" sizes="(min-width: 960px) 50vw, 100vw" width="1024" height="680" alt="Dukade bord i en matsal i kvällsljus, med vinglas och tända ljus" fetchpriority="high">
@@ -225,6 +227,7 @@
   <div class="wrap contact-grid">
     <div class="contact-info">
       <h2 id="kontakt-h" class="sec-title">Öppettider och kontakt</h2>
+      <p class="open-now" data-open hidden></p>
       <table class="hours">
         <caption class="sr">Öppettider</caption>
         <tbody>
@@ -239,9 +242,10 @@
       <ul class="contact-list">
         <li><span>Telefon</span><a href="tel:+46313900642">031-390 06 42</a></li>
         <li><span>E-post</span><a href="mailto:bord@tidvatten.example">bord@tidvatten.example</a></li>
-        <li><span>Adress</span>Exempelkajen 7, 414 51 Göteborg</li>
+        <li><span>Adress</span><div>Exempelkajen 7, 414 51 Göteborg<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Exempelkajen+7+G%C3%B6teborg">Visa vägen i Google Maps</a></div></li>
+        <li><span>Hitta hit</span><div>Spårvagn till Exempeltorget, sedan tre minuter längs kajen. Parkering i Kajgaraget.</div></li>
       </ul>
-      <p class="small placeholder">Platshållare: telefon, e-post och adress byts mot restaurangens riktiga uppgifter.</p>
+      <p class="small placeholder">Platshållare: telefon, e-post, adress och vägbeskrivning byts mot restaurangens riktiga uppgifter.</p>
     </div>
 
     <!-- BOKNING: ingen påhittad bokning. Ring eller mejla fungerar, onlinebokning kräver koppling. -->
